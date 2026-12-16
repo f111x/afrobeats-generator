@@ -1,1 +1,8 @@
-{}
+{
+  "/images/producer-at-work.png": {
+    "src": "/images/derived/share/producer-at-work.ef2c9de8.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "ef2c9de83d0f58c5b40fc43697cccfd15ff7eb1b3b21cc5f01debe82540cd865"
+  }
+}

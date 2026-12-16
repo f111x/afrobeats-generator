@@ -1,37 +1,40 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { SiteEvents } from "@/components/SiteEvents";
 
-type NavLink = { label: string; href: string };
-type FooterGroup = { title: string; links: NavLink[] };
-
-function read<T>(config: SiteConfig, key: string): T | undefined {
-  return (config as unknown as Record<string, unknown>)[key] as T | undefined;
-}
-
-function samePath(a: string, b: string): boolean {
-  const norm = (value: string) => (value.length > 1 && value.endsWith("/") ? value.slice(0, -1) : value);
-  return norm(a) === norm(b);
-}
-
+/**
+ * The current page comes from the router itself: each page still passes its
+ * own path so the active link is correct in the pre-rendered HTML, and
+ * usePathname() keeps aria-current right on a client-side navigation where no
+ * page passes one.
+ */
 export function SiteHeader({
   config,
   strings,
-  path = "/",
+  currentPath,
+  path,
 }: {
   config: SiteConfig;
   strings: UiStrings;
+  currentPath?: string;
   path?: string;
 }) {
-  const nav = read<NavLink[]>(config, "nav") ?? [];
-  const brandName = read<string>(config, "brandName") ?? "";
-  const brandLogo = read<string>(config, "brandLogo");
+  const pathname = usePathname() ?? "/";
+  const active = currentPath ?? path ?? pathname;
+  const nav = config.nav ?? [];
+  const brandName = config.brandName ?? "";
+  const brandLogo = config.brandLogo ?? null;
 
   return (
     <header className="site-header">
       <div className="container site-header-inner">
         <a className="site-brand" href="/">
-          {brandLogo ? <img src={brandLogo} alt="" width={30} height={30} /> : null}
+          {brandLogo ? (
+            <img className="brand-logo" src={brandLogo} alt="" width={30} height={30} />
+          ) : null}
           <span>{brandName}</span>
         </a>
         <nav className="site-nav" aria-label={strings.menuLabel}>
@@ -39,7 +42,7 @@ export function SiteHeader({
             <a
               key={link.href}
               href={link.href}
-              aria-current={samePath(link.href, path) ? "page" : undefined}
+              aria-current={samePath(link.href, active) ? "page" : undefined}
             >
               {link.label}
             </a>
@@ -51,8 +54,8 @@ export function SiteHeader({
 }
 
 export function SiteFooter({ config, strings }: { config: SiteConfig; strings: UiStrings }) {
-  const groups = read<FooterGroup[]>(config, "footerGroups") ?? [];
-  const note = read<string>(config, "footerNote");
+  const groups = config.footerGroups ?? [];
+  const note = config.footerNote ?? null;
 
   return (
     <footer className="site-footer">
@@ -76,4 +79,9 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
       <SiteEvents />
     </footer>
   );
+}
+
+function samePath(a: string, b: string): boolean {
+  const norm = (value: string) => (value.length > 1 && value.endsWith("/") ? value.slice(0, -1) : value);
+  return norm(a) === norm(b);
 }
