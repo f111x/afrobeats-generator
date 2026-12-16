@@ -249,7 +249,7 @@ export function GrooveTool({ strings: t }: { strings: UiStrings }) {
       id="groove-tool"
       className="ss-tool groove"
       data-capability="afrobeats-groove"
-      data-operation=""
+      data-operation="generate"
       data-state={dataState}
       data-error={phase === "error" ? "audio_unavailable" : undefined}
       aria-label={t.grooveBarLabel}
@@ -281,6 +281,7 @@ export function GrooveTool({ strings: t }: { strings: UiStrings }) {
           <button
             type="button"
             className="ss-primary groove-start"
+            data-jtbd-action="generate-groove"
             aria-disabled={!preset || phase === "working"}
             aria-busy={phase === "working"}
             onClick={start}
