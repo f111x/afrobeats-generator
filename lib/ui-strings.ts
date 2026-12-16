@@ -13,12 +13,66 @@
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
 //
-// The site's to write and extend: the starter ships it empty.
+// The site's to write and extend.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to main content",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  menuLabel: "Menu",
+  footerNavLabel: "Footer",
+
+  // The groove generator
+  grooveStyleLabel: "Style preset",
+  grooveStyleHint: "Three Afrobeats styles. The sound changes the moment you switch.",
+  grooveNotReady: "Pick a style first",
+  grooveStart: "Make a beat now",
+  grooveWorking: "Building the groove",
+  grooveWorkingStep: "Synthesizing drums, bass and chords in this tab",
+  grooveReady: "Groove ready",
+  groovePlay: "Play",
+  groovePause: "Pause",
+  groovePlayAria: "Play the groove",
+  groovePauseAria: "Pause the groove",
+  grooveSeekLabel: "Playhead",
+  grooveSeekAria: "Move the playhead through the bar",
+  grooveStepValue: "Step {step} of 16",
+  grooveDownload: "Download WAV",
+  grooveReset: "Start again",
+  grooveSummary: "{style} groove · {drumHits} drum hits · {chordSteps} chord steps",
+  grooveBpm: "{bpm} BPM",
+  grooveEmpty: "Pick a style and make the beat. The 16-step groove appears here.",
+  grooveHint: "The sound is synthesized in this tab. Nothing is uploaded.",
+  grooveError: "This browser could not start audio. Try a current Chrome, Firefox, Safari or Edge.",
+  grooveRowDrums: "Drums",
+  grooveRowBass: "Bass",
+  grooveRowMelody: "Melody",
+  grooveRowChords: "Chords",
+  grooveStepAria: "Step {step}",
+  grooveBarLabel: "16-step groove",
+  grooveLoopNote: "One bar, looped.",
+
+  // Contact form
+  contactEmailLabel: "Your email",
+  contactEmailHint: "We reply to this address.",
+  contactMessageLabel: "Your message",
+  contactMessageHint: "Tell us what you need, with the details that let us act on it.",
+  contactSend: "Send message",
+  contactSending: "Sending",
+  contactSent: "Thanks — your message is stored and we will reply by email.",
+  contactFailed: "We could not store your message just now. Please try again.",
+  contactInvalid: "Add an email address and a message before sending.",
+  contactNameLabel: "Your name",
+  contactSubjectLabel: "Subject",
+  contactSubjectOther: "Something else",
+
+  // Page furniture
+  faqTitle: "Questions about the generator",
+  policyQuestionsTitle: "Questions about this policy",
+  policyQuestionsBody: "Write through the contact form and we will answer by email.",
+  policyQuestionsCta: "Contact us",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

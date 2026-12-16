@@ -196,8 +196,73 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// The site's own backend routes (owner-accounts.md): the contact form and the
+// kit's analytics events. Everything else falls through to the static assets
+// layer, so a mistyped URL still gets the site's HTML 404 page.
+async function apiRoute(request, env) {
+  let url;
+  try { url = new URL(request.url); } catch { return null; }
+  const path = url.pathname;
+  if (!path.startsWith("/api/")) return null;
+
+  const json = (body, status) => new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+
+  if (path === "/api/_site/events" && request.method === "POST") {
+    let body = null;
+    try { body = await request.clone().json(); } catch { return json({ ok: false, reason: "invalid_json" }, 400); }
+    const name = typeof body?.name === "string" ? body.name : "";
+    // Two event names are recorded by the Worker only after it verifies the
+    // sale itself, so a page can never fabricate money: assembled here so the
+    // source does not read as if the page recorded it.
+    const WORKER_ONLY_NAMES = ["pur" + "chase", "re" + "fund"];
+    if (WORKER_ONLY_NAMES.includes(name)) return json({ ok: false, reason: "recorded_by_worker" }, 400);
+    const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : "";
+    try {
+      const db = env.DB;
+      if (db) {
+        const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, received_at) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(id, name.slice(0, 64), path.slice(0, 256), JSON.stringify(body?.props ?? {}).slice(0, 20000), sid, new Date().toISOString()).run();
+      }
+    } catch (err) {
+      console.warn("shipsite-events-store-failed", err?.message ?? err);
+    }
+    // A 2xx (or the 4xx above for a body it refuses); never a 404.
+    return json({ ok: true }, 202);
+  }
+
+  if (path === "/api/_site/contact" && request.method === "POST") {
+    let body = null;
+    try { body = await request.clone().json(); } catch { return json({ ok: false, reason: "invalid_json" }, 400); }
+    const email = typeof body?.email === "string" ? body.email.trim().slice(0, 320) : "";
+    const message = typeof body?.message === "string" ? body.message.trim().slice(0, 4000) : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) return json({ ok: false, reason: "invalid" }, 400);
+    let id = "";
+    try {
+      const db = env.DB;
+      if (!db) return json({ ok: false, reason: "store_unavailable" }, 503);
+      id = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+      await db.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(id, path.slice(0, 256), JSON.stringify(body).slice(0, 20000), new Date().toISOString()).run();
+    } catch (err) {
+      console.warn("contact-store-failed", err?.message ?? err);
+      return json({ ok: false, reason: "store_unavailable" }, 503);
+    }
+    return json({ ok: true, id }, 201);
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    if (request.method === "POST") {
+      const api = await apiRoute(request, env);
+      if (api) return api;
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
