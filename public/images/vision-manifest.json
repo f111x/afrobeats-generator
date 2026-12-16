@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T06:59:28.315Z",
+  "assets": {
+    "/images/producer-at-work.png": {
+      "path": "/images/producer-at-work.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a person's hands working at a laptop beside an audio mixing console under pink-red studio lighting.",
+      "subjectTags": [
+        "producer",
+        "hands",
+        "mixing console",
+        "laptop",
+        "studio",
+        "audio equipment"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "hero-subject",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-16T06:59:28.315Z",
+      "sourceEtag": "53861fe932113a0f9b11c00d4e14046f"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-16T06:59:28.315Z"
+  }
+}

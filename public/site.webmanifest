@@ -1,0 +1,16 @@
+{
+  "name": "Afrobeats Generator",
+  "short_name": "Afrobeats Generator",
+  "description": "Pick a style, set the tempo from 60 to 200 bpm, hear the Afrobeats beat instantly and download the loop. Runs in your browser, no install, no account.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#171310",
+  "theme_color": "#171310",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

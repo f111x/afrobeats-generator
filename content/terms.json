@@ -1,0 +1,45 @@
+{
+  "title": "Terms of Service — Afrobeats Generator",
+  "description": "The terms for using Afrobeats Generator: acceptable use, the warranty boundary, liability, ending use, and the site's independence from the artists it names.",
+  "h1": "Terms of Service",
+  "heroText": "By using Afrobeats Generator you agree to these terms. Read them before you make a beat.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the generator",
+      "body": "Afrobeats Generator is free to use for personal and commercial projects. You agree not to use it to create or distribute unlawful content."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The generator is provided as it is. We do not guarantee a particular sound or result, and the service may change or pause. It is a creative aid, not professional production."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, Afrobeats Generator is not liable for loss or damage from using the tool or the beats it produces."
+    },
+    {
+      "id": "ending",
+      "title": "Ending use",
+      "body": "You may stop using the site at any time. We may update or discontinue the generator; these terms continue to apply to your earlier use."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Afrobeats Generator is an independent site and is not affiliated with, endorsed by or connected to the artists named in the presets — Tiwa Savage, Wizkid or Ayra Starr — or their labels."
+    },
+    {
+      "id": "who",
+      "title": "Who runs this site",
+      "body": "An independent site run by its owner, with no name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service — Afrobeats Generator",
+    "url": "https://site.example/terms/"
+  }
+}

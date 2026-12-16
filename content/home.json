@@ -1,0 +1,135 @@
+{
+  "title": "Free Afrobeats Generator — Make an Afrobeats Beat in Your Browser",
+  "description": "This free Afrobeats generator plays a beat in your browser: pick Tiwa Savage, Wizkid or Ayra Starr and hear the drum, bassline and chord groove.",
+  "h1": "Afrobeats Generator",
+  "heroText": "Pick a style — Tiwa Savage, Wizkid or Ayra Starr — and this free Afrobeats Generator plays a matching drum pattern, bassline and chord melody. The sound changes the moment you switch presets.",
+  "ctas": [
+    {
+      "label": "Make a beat now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "What this generator draws on",
+      "body": "Here's what the generator draws on to sound like Afrobeats, why it runs in a browser rather than a studio, and what it honestly does not do.",
+      "items": [
+        {
+          "title": "A chord path that works",
+          "body": "The melody follows the I-IV-V-I chord progression, the backbone of countless pop and Afrobeats records, so the result sits like a track you'd recognise rather than a set of random notes. It's the same four-chord path many hits use."
+        },
+        {
+          "title": "Where the idea comes from",
+          "body": "The approach began as an [open-source generator](https://github.com/AderonkeAdejare/afrobeat-generator) whose authors trace the genre from Nigeria's 1970s–80s Afrobeat, read 16 Dec 2026. That project needed a desktop music programming language installed; this one runs on a plain web page instead — no install, no account, nothing uploaded. If a beat doesn't sound right, [tell us what you heard](/contact/). [How the site handles your data](/privacy/)."
+        },
+        {
+          "title": "Made for a quick backing",
+          "body": "Loop it under a verse, a hook or a short video clip — the backing an amateur producer reaches for when a session is open, without opening a full studio or a desktop beat maker."
+        },
+        {
+          "title": "What it is not",
+          "body": "It's a groove maker, not a full song writer: you get the rhythm, bass and chords to work over, not vocals, lyrics, a finished arrangement or a mastered mix."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Hear the three presets",
+      "body": "Hear how the three presets differ, each following the framing the [reference generator](https://github.com/AderonkeAdejare/afrobeat-generator) gives that artist, read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
+      "items": [
+        {
+          "title": "Tiwa Savage",
+          "body": "Minor carries most of the choices in this framing, so the groove comes out darker and moodier than the others."
+        },
+        {
+          "title": "Wizkid",
+          "body": "Major and Dorian carry most of the choices, so the melody comes out brighter and more open for a hook."
+        },
+        {
+          "title": "Ayra Starr",
+          "body": "The choices spread evenly with a Dorian shade, a rounded, modern feel that sits well under a topline."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Hear it yourself",
+      "body": "The generator is right above — one click and you're making a beat."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to know music theory to use it?",
+      "answer": "No. Pick a preset and the generator handles the music theory for you, so you can focus on the feel."
+    },
+    {
+      "question": "Does a preset use a real song by that artist?",
+      "answer": "No. Each preset is a groove in that artist's style — its own drums, bass and chords — not a sample of any recording. The names stand for real Afrobeats artists ([Ayra Starr, Wikipedia](https://en.wikipedia.org/wiki/Ayra_Starr), read 16 Dec 2026)."
+    },
+    {
+      "question": "Can I use the beat I make in my own music?",
+      "answer": "Yes. The beat is built from synthesized sounds rather than recordings, so it's yours to use in your own tracks, videos or posts."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner, with no name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Afrobeats Generator",
+        "url": "https://site.example/",
+        "description": "A free browser-based Afrobeats beat generator with three named style presets.",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to know music theory to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Pick a preset and the generator handles the music theory for you, so you can focus on the feel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a preset use a real song by that artist?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each preset is a groove in that artist's style — its own drums, bass and chords — not a sample of any recording. The names stand for real Afrobeats artists (Ayra Starr, Wikipedia), read 16 Dec 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the beat I make in my own music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The beat is built from synthesized sounds rather than recordings, so it's yours to use in your own tracks, videos or posts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An independent site run by its owner, with no name."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
