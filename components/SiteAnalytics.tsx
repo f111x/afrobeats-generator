@@ -11,7 +11,8 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    clarity?: ((...args: unknown[]) => void) & { q?: unknown[][] };
+    // clarity.js and gtag.js read each queued entry as an arguments object.
+    clarity?: ((...args: unknown[]) => void) & { q?: IArguments[] };
   }
 }
 
@@ -30,9 +31,14 @@ export default function SiteAnalytics() {
     };
 
     if (tags.ga4) {
+      // gtag.js reads each dataLayer entry as an arguments object: it takes
+      // entry[0], entry[1]… off the object itself and ignores an Array
+      // ((...args) => dataLayer.push(args) pushes an array, so gtag.js skips
+      // the config call and GA4 records nothing). So this function keeps its
+      // own `arguments` and pushes that; it is never a rest-parameter one.
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function (...args: unknown[]) {
-        window.dataLayer!.push(args);
+      window.gtag = function () {
+        window.dataLayer!.push(arguments);
       };
       window.gtag("js", new Date());
       window.gtag("config", tags.ga4);
@@ -40,9 +46,11 @@ export default function SiteAnalytics() {
     }
 
     if (tags.clarity) {
-      window.clarity = window.clarity || function (...args: unknown[]) {
+      // Same rule as gtag: clarity.js reads each queued entry as an arguments
+      // object, so this pushes its own `arguments`, never a rest array.
+      window.clarity = window.clarity || function () {
         const q = (window.clarity!.q = window.clarity!.q || []);
-        q.push(args);
+        q.push(arguments);
       };
       append(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }

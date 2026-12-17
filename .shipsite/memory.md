@@ -20,4 +20,4 @@ _(none yet)_
 - 2026-12-16 · lib/shipsite-funnel.js is missing while its lib/shipsite-funnel.d.ts is committed, so tsc passes and next build fails with "Module not found: Can't resolve '../lib/shipsite-funnel'". Do not author that file — write_file  — why: The .d.ts answers the type check, so the gap is invisible to quick_check scope=types and only surfaces at build time. Two importers need the runtime module: lib/shipsite-events.ts (eventAliases) and components/SiteEvents.tsx (installShipsiteFunnel). (from run_87ea7ab1-587)
 
 ## Lessons
-_(none yet)_
+- 2026-12-17 · components/SiteAnalytics.tsx: the GA4 gtag must be `function () { window.dataLayer.push(arguments); }`, never a rest-parameter function. — why: gtag.js reads each dataLayer entry as an arguments object and ignores an Array, so a rest-parameter gtag (which pushes an array) loads the tag but GA4 records nothing — measured 2026-12-17: before, no google-analytics.com hit; after, a page_view collect with t (from run_63d41ff3-71d)
