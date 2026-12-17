@@ -34,7 +34,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <div style={{ marginTop: "22px" }}>
               <ContactForm
                 strings={t}
-                endpoint="/api/contact"
+                endpoint="/api/_site/contact"
                 subjects={[
                   ...subjects.map((item, index) => ({
                     value: `subject-${index}`,
