@@ -155,11 +155,11 @@
   ],
   "nav": [
     {
-      "label": "Afrobeats Generator",
-      "href": "/"
+      "label": "Beat Guide",
+      "href": "/how-to-make-an-afrobeats-beat/"
     },
     {
-      "label": "Contact — Afrobeats Gene",
+      "label": "Contact — Afrobeats Generator",
       "href": "/contact/"
     }
   ],
@@ -759,6 +759,7 @@
     }
   ],
   "footerNote": "Afrobeats Generator is an independent site, not affiliated with the artists named as style presets. Each preset is an original groove in that artist's style — its own drums, bass and chords — never a sample of a recording.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SPPLZVVW2R"
   }
