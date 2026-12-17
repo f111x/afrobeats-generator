@@ -44,6 +44,16 @@
   --radius-control: var(--radius-control);
 }
 
+/* The site's own design tokens (design-direction: warm near-black ground,
+   gold accent, dark brown label on it). The platform's layout kit and the
+   site's component recipes read them through var(); a token the site does
+   not define paints nothing. --on-accent is also set by the injected recipe
+   sheet at the same value. */
+:root {
+  --accent: #e8a33d;
+  --on-accent: #171310;
+}
+
 /* ---- site chrome ---- */
 .skip-link{position:absolute;left:-9999px;top:10px;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600}
 .skip-link:focus{left:12px}
