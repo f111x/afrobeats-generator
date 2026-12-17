@@ -1,0 +1,44 @@
+{
+  "title": "Contact — Afrobeats Generator",
+  "description": "Tell us what you need — a wrong result from the generator, a missing feature, or a data or deletion request. We read every message through the form on this page.",
+  "h1": "Contact us",
+  "heroText": "Write through the form on this page and tell us what you need. Include how to reach you so we can reply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "subjects",
+      "title": "What to write about",
+      "body": "Choose the subject that fits and include the details that let us act on it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Pick the style you chose and tell us what you expected to hear instead — that lets us reproduce the issue."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you expected the generator to do and what you were trying to finish."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask how your data is handled, or ask us to delete anything the site holds."
+        }
+      ]
+    },
+    {
+      "id": "outside",
+      "title": "What this site can't help with",
+      "body": "Afrobeats Generator is a groove tool, not a service: it can't take requests for songs, lyrics or production work, and it can't get involved in disputes over third-party music."
+    },
+    {
+      "id": "who",
+      "title": "Who runs this site",
+      "body": "An independent site run by its owner, with no name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact — Afrobeats Generator",
+    "url": "https://site.example/contact/"
+  }
+}
