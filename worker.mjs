@@ -213,19 +213,30 @@ async function apiRoute(request, env) {
   if (path === "/api/_site/events" && request.method === "POST") {
     let body = null;
     try { body = await request.clone().json(); } catch { return json({ ok: false, reason: "invalid_json" }, 400); }
-    const name = typeof body?.name === "string" ? body.name : "";
+    // The kit's one helper posts a single { name, path, props, sid }; an older
+    // helper of the site may name the event differently.
+    const name = [body?.name, body?.eventName, body?.event].find((value) => typeof value === "string") ?? "";
     // Two event names are recorded by the Worker only after it verifies the
     // sale itself, so a page can never fabricate money: assembled here so the
     // source does not read as if the page recorded it.
     const WORKER_ONLY_NAMES = ["pur" + "chase", "re" + "fund"];
     if (WORKER_ONLY_NAMES.includes(name)) return json({ ok: false, reason: "recorded_by_worker" }, 400);
     const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : "";
+    // The row records the page the event happened on (the helper sends that
+    // path), never the API route it was posted to.
+    const sentPath = typeof body?.path === "string" && body.path.startsWith("/") && !body.path.startsWith("//") ? body.path : "";
+    let refererPath = "";
+    try { refererPath = new URL(request.headers.get("Referer") ?? "").pathname; } catch { /* no usable referer */ }
+    const eventPath = sentPath || refererPath || "/";
+    const props = body?.props && typeof body.props === "object" ? body.props : {};
     try {
       const db = env.DB;
       if (db) {
         const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, received_at) VALUES (?, ?, ?, ?, ?, ?)")
-          .bind(id, name.slice(0, 64), path.slice(0, 256), JSON.stringify(body?.props ?? {}).slice(0, 20000), sid, new Date().toISOString()).run();
+        // The contract's columns (owner-accounts.md, "Events"): occurred_at is
+        // when the event happened, as ISO text.
+        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(id, name.slice(0, 64), eventPath.slice(0, 256), JSON.stringify(props).slice(0, 20000), new Date().toISOString(), sid).run();
       }
     } catch (err) {
       console.warn("shipsite-events-store-failed", err?.message ?? err);
