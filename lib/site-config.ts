@@ -137,6 +137,21 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** Analytics vendor tags. Each present tag is loaded on the production build
+ * only, by components/SiteAnalytics. Shipsite keeps this current. */
+export type AnalyticsTags = {
+  /** GA4 measurement id (G-XXXX). Loads the gtag.js bootstrap. */
+  ga4?: string;
+  /** Google Tag Manager container id (GTM-XXXX). */
+  gtm?: string;
+  /** Microsoft Clarity project id. */
+  clarity?: string;
+  /** Cloudflare Web Analytics beacon token. */
+  cloudflare?: string;
+  /** Plausible analytics: the script src (read from here, never hardcoded) and the reported domain. */
+  plausible?: { src: string; domain: string };
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -201,6 +216,8 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Analytics vendor tags, loaded on the production build only. */
+  analyticsTags?: AnalyticsTags;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

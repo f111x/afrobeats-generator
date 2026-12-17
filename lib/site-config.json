@@ -758,5 +758,8 @@
       ]
     }
   ],
-  "footerNote": "Afrobeats Generator is an independent site, not affiliated with the artists named as style presets. Each preset is an original groove in that artist's style — its own drums, bass and chords — never a sample of a recording."
+  "footerNote": "Afrobeats Generator is an independent site, not affiliated with the artists named as style presets. Each preset is an original groove in that artist's style — its own drums, bass and chords — never a sample of a recording.",
+  "analyticsTags": {
+    "ga4": "G-SPPLZVVW2R"
+  }
 }
