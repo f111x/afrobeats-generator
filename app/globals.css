@@ -58,11 +58,12 @@
   --line: #3a2f23;
   --accent: #e8a33d;
   --on-accent: #171310;
-  --accent-ink: #171310;
+  --accent-ink: color-mix(in srgb, var(--text) 100%, var(--background));
   --accent-soft: rgba(232, 163, 61, 0.14);
   --accent-line: #6b5227;
+  --reading: 80ch; /* one reading measure for the whole page (see .band p / .lede) */
   --secondary: #c98850;
-  --secondary-ink: #171310;
+  --secondary-ink: color-mix(in srgb, var(--text) 100%, var(--background));
   --secondary-soft: rgba(201, 136, 80, 0.14);
   --secondary-line: #5a4433;
   --ok: #a8b060;
@@ -80,8 +81,8 @@
 }
 
 /* ---- site chrome ---- */
-.skip-link{position:absolute;left:12px;top:12px;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;pointer-events:none}
-.skip-link:focus{clip-path:none;width:auto;height:auto;overflow:visible;pointer-events:auto;outline:2px solid var(--accent);outline-offset:2px}
+.skip-link{position:absolute;left:12px;top:12px;z-index:60;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;white-space:nowrap;clip-path:inset(50%)}
+.skip-link:focus{clip-path:none;outline:2px solid var(--accent);outline-offset:2px}
 .site-header{background:var(--background);border-bottom:1px solid var(--line)}
 .site-header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:10px}
 .site-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
@@ -105,12 +106,18 @@
 .band{padding-block:40px}
 .band-alt{background:var(--surface)}
 .band h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 14px;text-wrap:balance}
-.band p{font-size:18px;line-height:1.6;max-width:80ch;margin:0 0 14px;color:var(--text)}
+.band p{font-size:18px;line-height:1.6;max-width:var(--reading);margin:0 0 14px;color:var(--text)}
+/* One reading measure for every block of text: the hero lede, the body copy and
+   the long-page index share it, so a reader's right edge stops jumping block to
+   block. --reading is declared in :root below; .band-prose beside a figure keeps
+   its own narrower column (text paired with the picture it explains). */
+.lede{max-width:var(--reading)}
 .band p.lede{color:var(--text-muted)}
-.band-items{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));margin-top:20px}
+.band-items{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));margin-top:20px}
+.band-item{min-width:0}
 .band-row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 44px;align-items:start;margin-top:18px}
-.band-prose{grid-column:span 7}
-.band-figure{grid-column:span 5;margin:0}
+.band-prose{grid-column:span 7;min-width:0}
+.band-figure{grid-column:span 5;margin:0;min-width:0}
 .band-row-full{margin-top:24px}
 .band-figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .band-figure figcaption{margin:10px 0 0;font-size:14px;color:var(--text-muted)}

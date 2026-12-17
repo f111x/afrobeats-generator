@@ -42,11 +42,6 @@
       "id": "examples",
       "title": "Hear the three presets",
       "body": "Hear how the three presets differ, each following the framing the [reference generator](https://github.com/AderonkeAdejare/afrobeat-generator) gives that artist, read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
-      "media": {
-        "src": "/images/groove-art.png",
-        "alt": "",
-        "full": true
-      },
       "items": [
         {
           "title": "Tiwa Savage",
