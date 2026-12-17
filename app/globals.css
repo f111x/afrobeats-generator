@@ -100,7 +100,7 @@
 .groove-select:hover{border-color:var(--accent)}
 .groove-select:focus-visible,.groove-start:focus-visible,.groove-play:focus-visible,.groove-download:focus-visible,.groove-reset:focus-visible,.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible,.faq-item summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .groove-hint,.groove-note,.groove-empty,.groove-meta{color:var(--text-muted);font-size:15px;margin:0}
-.groove-start{min-height:52px;padding:12px 22px;font-size:18px;font-weight:600;border:2px solid var(--accent);cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.groove-start{min-height:52px;padding:12px 22px;font-size:18px;font-weight:600;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .groove-start:hover{filter:brightness(1.08)}
 .groove-start:active{transform:translateY(2px);filter:brightness(.92)}
 .groove-start[aria-disabled="true"]{opacity:.55;cursor:not-allowed}

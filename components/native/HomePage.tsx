@@ -12,6 +12,7 @@ type Page = {
   sections?: Section[];
   faq?: { question: string; answer: string }[];
   ctas?: { label: string; href: string; primary?: boolean }[];
+  endCta?: { title?: string; body?: string };
 };
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
@@ -21,6 +22,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const path = (route as unknown as { path?: string }).path ?? "/";
   const sections = page.sections ?? [];
   const faq = page.faq ?? [];
+  const endCta = page.endCta ?? null;
 
   return (
     <>
@@ -94,6 +96,24 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   </details>
                 ))}
               </div>
+            </div>
+          </section>
+        ) : null}
+
+        {endCta ? (
+          <section className="band" id="end-cta" aria-labelledby="end-cta-title">
+            <div className="container">
+              {endCta.title ? <h2 id="end-cta-title">{endCta.title}</h2> : null}
+              {endCta.body ? (
+                <p>
+                  <Inline text={endCta.body} />
+                </p>
+              ) : null}
+              <p style={{ marginTop: "18px" }}>
+                <a className="page-cta" href="#groove-tool">
+                  {t.grooveNotReady}
+                </a>
+              </p>
             </div>
           </section>
         ) : null}

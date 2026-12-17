@@ -77,6 +77,10 @@
       "answer": "An independent site run by its owner, with no name."
     }
   ],
+  "endCta": {
+    "title": "One click and you're playing",
+    "body": "The generator is right up the page — pick a style and the drum pattern, bassline and chord groove start playing."
+  },
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
