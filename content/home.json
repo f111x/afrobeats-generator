@@ -15,6 +15,10 @@
       "id": "about",
       "title": "What this generator draws on",
       "body": "Here's what the generator draws on to sound like Afrobeats, why it runs in a browser rather than a studio, and what it honestly does not do.",
+      "media": {
+        "src": "/images/producer-at-work.png",
+        "alt": "A hand working a mixing desk in a recording studio"
+      },
       "items": [
         {
           "title": "A chord path that works",
@@ -38,6 +42,11 @@
       "id": "examples",
       "title": "Hear the three presets",
       "body": "Hear how the three presets differ, each following the framing the [reference generator](https://github.com/AderonkeAdejare/afrobeat-generator) gives that artist, read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
+      "media": {
+        "src": "/images/groove-art.png",
+        "alt": "",
+        "full": true
+      },
       "items": [
         {
           "title": "Tiwa Savage",

@@ -1,11 +1,19 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { Inline } from "@/components/site/Inline";
+import { imageDerivatives } from "@/lib/images";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { GrooveTool } from "./GrooveTool";
 
 type Item = { title?: string; body?: string };
-type Section = { id: string; title?: string; body?: string; items?: Item[] };
+type Media = { src: string; alt: string; caption?: string; full?: boolean };
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  media?: Media;
+};
 type Page = {
   h1?: string;
   heroText?: string;
@@ -14,6 +22,32 @@ type Page = {
   ctas?: { label: string; href: string; primary?: boolean }[];
   endCta?: { title?: string; body?: string };
 };
+
+function BandFigure({ media }: { media: Media }) {
+  const derivatives = imageDerivatives(media.src);
+  return (
+    <figure className="band-figure">
+      {derivatives ? (
+        <picture>
+          {derivatives.sources.map((source) => (
+            <source key={source.type} type={source.type} srcSet={source.srcSet} />
+          ))}
+          <img
+            src={media.src}
+            alt={media.alt}
+            width={derivatives.width}
+            height={derivatives.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      ) : (
+        <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+      )}
+      {media.caption ? <figcaption>{media.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const language = (config as unknown as { language?: string }).language ?? "en";
@@ -43,15 +77,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
 
-        {sections.map((section, index) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className={`band${index % 2 === 1 ? " band-alt" : ""}`}
-            aria-labelledby={`${section.id}-title`}
-          >
-            <div className="container">
-              {section.title ? <h2 id={`${section.id}-title`}>{section.title}</h2> : null}
+        {sections.map((section, index) => {
+          const media = section.media ?? null;
+          const bandContent = (
+            <>
+              {section.title ? (
+                <h2 id={`${section.id}-title`}>{section.title}</h2>
+              ) : null}
               {section.body ? (
                 <p>
                   <Inline text={section.body} />
@@ -69,18 +101,41 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   ))}
                 </div>
               ) : null}
-              {section.id === "closing" && page.ctas?.length
-                ? page.ctas.map((cta) => (
-                    <p key={cta.label} style={{ marginTop: "18px" }}>
-                      <a className="page-cta" href={cta.href}>
-                        {cta.label}
-                      </a>
-                    </p>
-                  ))
-                : null}
-            </div>
-          </section>
-        ))}
+            </>
+          );
+
+          return (
+            <section
+              key={section.id}
+              id={section.id}
+              className={`band${index % 2 === 1 ? " band-alt" : ""}`}
+              aria-labelledby={`${section.id}-title`}
+            >
+              <div className="container">
+                {media && !media.full ? (
+                  <div className="band-row">
+                    <div className="band-prose">{bandContent}</div>
+                    <BandFigure media={media} />
+                  </div>
+                ) : (
+                  <>
+                    {bandContent}
+                    {media ? <BandFigure media={media} /> : null}
+                  </>
+                )}
+                {section.id === "closing" && page.ctas?.length
+                  ? page.ctas.map((cta) => (
+                      <p key={cta.label} style={{ marginTop: "18px" }}>
+                        <a className="page-cta" href={cta.href}>
+                          {cta.label}
+                        </a>
+                      </p>
+                    ))
+                  : null}
+              </div>
+            </section>
+          );
+        })}
 
         {faq.length ? (
           <section className="band band-alt" id="faq" aria-labelledby="faq-title">
