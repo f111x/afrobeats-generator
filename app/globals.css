@@ -103,7 +103,7 @@
 .groove-start{min-height:52px;padding:12px 22px;font-size:18px;font-weight:600;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;transition:transform .12s ease,filter .12s ease}
 .groove-start:hover{filter:brightness(1.08)}
 .groove-start:active{transform:translateY(2px);filter:brightness(.92)}
-.groove-start[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.groove-start[aria-disabled="true"]{cursor:not-allowed}
 .groove-progress{display:flex;flex-direction:column;gap:8px}
 .groove-progress-bar{height:10px;border-radius:6px;background:var(--cell);overflow:hidden}
 .groove-progress-fill{display:block;height:100%;width:70%;background:var(--accent);transition:width .3s ease}
