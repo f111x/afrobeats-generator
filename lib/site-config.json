@@ -151,12 +151,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/how-to-make-an-afrobeats-beat/",
+      "contentKey": "how-to-make-an-afrobeats-beat",
+      "role": "guide",
+      "title": "How to Make an Afrobeats Beat in Your Browser",
+      "description": "Make an Afrobeats beat in minutes: pick a style preset, adjust the tempo, preview the groove and export a WAV you can drop into your own session.",
+      "index": true,
+      "navLabel": "How-To",
+      "lastModified": "2026-12-18",
+      "canonical": "/how-to-make-an-afrobeats-beat/"
     }
   ],
   "nav": [
     {
       "label": "Contact — Afrobeats Generator",
       "href": "/contact/"
+    },
+    {
+      "label": "How to Make an Afrobeats Beat",
+      "href": "/how-to-make-an-afrobeats-beat/"
     }
   ],
   "navGroups": [],
@@ -733,6 +748,15 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "How-To",
+      "links": [
+        {
+          "label": "How to Make an Afrobeats Beat",
+          "href": "/how-to-make-an-afrobeats-beat/"
         }
       ]
     },

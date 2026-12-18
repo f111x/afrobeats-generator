@@ -1,0 +1,130 @@
+{
+  "title": "How to Make an Afrobeats Beat in Your Browser",
+  "description": "Make an Afrobeats beat in minutes: pick a style preset, adjust the tempo, preview the groove and export a WAV you can drop into your own session.",
+  "h1": "How to Make an Afrobeats Beat",
+  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session — no software to install, nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "pick-a-style",
+      "title": "Open the generator and pick a style",
+      "body": "Start on the [generator](/) — one page that runs entirely in the browser. Choose one of three style presets — Tiwa Savage, Wizkid or Ayra Starr — each a different Afrobeats groove.",
+      "items": [
+        {
+          "title": "Where the presets come from",
+          "body": "The presets are inspired by Afrobeats style conventions, not by artist recordings. The names are a shorthand for the style rather than a description of any artist's music, and they imply no artist or official endorsement."
+        },
+        {
+          "title": "Switch styles to compare",
+          "body": "Because every preset reworks the same parts, you can pick one, listen, and move to another to hear what changes before you set a tempo."
+        }
+      ]
+    },
+    {
+      "id": "set-the-tempo",
+      "title": "Step one — set the tempo and press Generate & Play",
+      "body": "Set the tempo anywhere in the 60–200 bpm range — the default is 60 — then press Generate & Play to hear the groove at that speed.",
+      "items": [
+        {
+          "title": "The speed changes the whole groove",
+          "body": "Moving the tempo reschedules the drums, the bassline and the melody together, so the groove changes with the speed instead of the layers drifting out of time with each other."
+        },
+        {
+          "title": "Worked example",
+          "body": "Leave the style on Tiwa Savage and play near the bottom of the range: the same pattern sits looser and more laid-back. Slide it toward the top and those same parts tighten and drive harder — the pattern is unchanged, the feel is not."
+        }
+      ]
+    },
+    {
+      "id": "shape-the-layers",
+      "title": "Step two — toggle the layers while it plays",
+      "body": "With the groove playing, toggle drums, bassline, melody and the phrase loop. Turning a layer off mid-groove is the fastest way to hear what that layer contributes.",
+      "items": [
+        {
+          "title": "Drums and bassline",
+          "body": "Drop the drums and the groove loses its pocket; drop the bassline and it loses its low end. Hear each one carry its own job before you decide what stays on."
+        },
+        {
+          "title": "Melody",
+          "body": "Switching the chord melody on and off shows how much of the groove's sense of direction comes from it alone."
+        },
+        {
+          "title": "Phrase loop",
+          "body": "The loop keeps the phrase cycling while you adjust, so you are comparing settings on the same footing instead of waiting for the phrase to end."
+        },
+        {
+          "title": "Settle before you export",
+          "body": "Shape the groove here: the layers you leave on are the ones that get rendered."
+        }
+      ]
+    },
+    {
+      "id": "listen-to-the-whole",
+      "title": "Step three — listen to it as a whole",
+      "body": "Then stop adjusting and listen to the result as a piece: a 16-step groove of drum pattern, bassline and chord melody, with the melody following the I–IV–V–I path.",
+      "items": [
+        {
+          "title": "What makes it sit right",
+          "body": "The drum pattern keeps the groove moving, the bassline holds the bottom end, and the chord melody resolves where you expect. Together they make it sit like a track you would recognise."
+        },
+        {
+          "title": "Use this as your check",
+          "body": "If the melody resolves where you expect and the drums still land after a tempo change, it is ready to export. If not, go back to step two and trade a layer out."
+        }
+      ]
+    },
+    {
+      "id": "export-the-wav",
+      "title": "Step four — press export and take the file",
+      "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV — for example afrobeats-tiwa-groove.wav.",
+      "items": [
+        {
+          "title": "Where it goes",
+          "body": "The file downloads straight to your device and drops into your own session: a DAW, a video editor, or wherever you build the rest of the track."
+        }
+      ]
+    },
+    {
+      "id": "what-the-groove-is-for",
+      "title": "What the groove is for",
+      "body": "Treat the export as a backing for an open session, not a finished record: loop it under a verse, a hook, or a short video clip.",
+      "items": [
+        {
+          "title": "Under a verse or a hook",
+          "body": "Record your take over the groove so your part lands in time with the pattern you already tuned in the tool."
+        },
+        {
+          "title": "Under a short clip",
+          "body": "As a music bed for a short video clip, the loop holds one consistent groove through the whole take without you laying it down by hand."
+        }
+      ]
+    },
+    {
+      "id": "where-it-stops",
+      "title": "Where the tool stops",
+      "body": "Afrobeats Generator is a groove maker, not a full song writer. If a beat does not sound right, tell us what you heard through the [contact form](/contact/) — the style you chose, the tempo, and what you expected to hear instead.",
+      "items": [
+        {
+          "title": "What it does not include",
+          "body": "No vocals, no lyrics, no finished arrangement and no mastered mix. The tool hands you a groove to build on, and the rest of the record is yours to make."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the generator need an account, or limit how many grooves I make?",
+      "answer": "No account and no quota. Everything runs in the browser, so you can keep generating, adjusting and exporting while the page is open."
+    },
+    {
+      "question": "Is the tool free?",
+      "answer": "Yes — there is nothing to pay for and no tier to switch to. The full tool, including export, works in the browser as it is."
+    }
+  ]
+}
