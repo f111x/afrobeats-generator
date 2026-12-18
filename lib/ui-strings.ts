@@ -19,6 +19,7 @@
 const primary = {
   // Chrome
   skipToContent: "Skip to main content",
+  lastUpdated: "Last updated {date}",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   menuLabel: "Menu",

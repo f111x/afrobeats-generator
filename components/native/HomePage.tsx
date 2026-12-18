@@ -16,6 +16,7 @@ type Section = {
 };
 type Page = {
   h1?: string;
+  dateModified?: string;
   heroText?: string;
   sections?: Section[];
   faq?: { question: string; answer: string }[];
@@ -54,6 +55,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(language);
   const page = content as unknown as Page;
   const path = (route as unknown as { path?: string }).path ?? "/";
+  const lastModified = page.dateModified ?? (route as unknown as { lastModified?: string }).lastModified ?? "";
   const sections = page.sections ?? [];
   const faq = page.faq ?? [];
   const endCta = page.endCta ?? null;
