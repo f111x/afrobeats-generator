@@ -2,7 +2,7 @@
   "title": "How to Make an Afrobeats Beat in Your Browser",
   "description": "Make an Afrobeats beat in minutes: pick a style preset, adjust the tempo, preview the groove and export a WAV you can drop into your own session.",
   "h1": "How to Make an Afrobeats Beat",
-  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session — no software to install, nothing uploaded.",
+  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session: no software to install, nothing uploaded.",
   "ctas": [
     {
       "label": "Open the generator",
@@ -14,7 +14,7 @@
     {
       "id": "pick-a-style",
       "title": "Open the generator and pick a style",
-      "body": "Start on the [generator](/) — one page that runs entirely in the browser. Choose one of three style presets — Tiwa Savage, Wizkid or Ayra Starr — each a different Afrobeats groove.",
+      "body": "Start on the [generator](/): one page that runs entirely in the browser. Choose one of three style presets: Tiwa Savage, Wizkid or Ayra Starr, each a different Afrobeats groove.",
       "items": [
         {
           "title": "Where the presets come from",
@@ -28,8 +28,8 @@
     },
     {
       "id": "set-the-tempo",
-      "title": "Step one — set the tempo and press Generate & Play",
-      "body": "Set the tempo anywhere in the 60–200 bpm range — the default is 60 — then press Generate & Play to hear the groove at that speed.",
+      "title": "Step one: set the tempo and press Generate & Play",
+      "body": "Set the tempo anywhere in the 60–200 bpm range (the default is 60), then press Generate & Play to hear the groove at that speed.",
       "items": [
         {
           "title": "The speed changes the whole groove",
@@ -37,13 +37,13 @@
         },
         {
           "title": "Worked example",
-          "body": "Leave the style on Tiwa Savage and play near the bottom of the range: the same pattern sits looser and more laid-back. Slide it toward the top and those same parts tighten and drive harder — the pattern is unchanged, the feel is not."
+          "body": "Leave the style on Tiwa Savage and play near the bottom of the range: the same pattern sits looser and more laid-back. Slide it toward the top and those same parts tighten and drive harder. The pattern is unchanged, the feel is not."
         }
       ]
     },
     {
       "id": "shape-the-layers",
-      "title": "Step two — toggle the layers while it plays",
+      "title": "Step two: toggle the layers while it plays",
       "body": "With the groove playing, toggle drums, bassline, melody and the phrase loop. Turning a layer off mid-groove is the fastest way to hear what that layer contributes.",
       "items": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "id": "listen-to-the-whole",
-      "title": "Step three — listen to it as a whole",
+      "title": "Step three: listen to it as a whole",
       "body": "Then stop adjusting and listen to the result as a piece: a 16-step groove of drum pattern, bassline and chord melody, with the melody following the I–IV–V–I path.",
       "items": [
         {
@@ -81,8 +81,8 @@
     },
     {
       "id": "export-the-wav",
-      "title": "Step four — press export and take the file",
-      "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV — for example afrobeats-tiwa-groove.wav.",
+      "title": "Step four: press export and take the file",
+      "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV, for example afrobeats-tiwa-groove.wav.",
       "items": [
         {
           "title": "Where it goes",
@@ -108,7 +108,7 @@
     {
       "id": "where-it-stops",
       "title": "Where the tool stops",
-      "body": "Afrobeats Generator is a groove maker, not a full song writer. If a beat does not sound right, tell us what you heard through the [contact form](/contact/) — the style you chose, the tempo, and what you expected to hear instead.",
+      "body": "Afrobeats Generator is a groove maker, not a full song writer. If a beat does not sound right, tell us what you heard through the [contact form](/contact/): the style you chose, the tempo, and what you expected to hear instead.",
       "items": [
         {
           "title": "What it does not include",
@@ -124,7 +124,7 @@
     },
     {
       "question": "Is the tool free?",
-      "answer": "Yes — there is nothing to pay for and no tier to switch to. The full tool, including export, works in the browser as it is."
+      "answer": "Yes: there is nothing to pay for and no tier to switch to. The full tool, including export, works in the browser as it is."
     }
   ]
 }

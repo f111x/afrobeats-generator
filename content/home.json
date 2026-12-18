@@ -3,7 +3,7 @@
   "description": "This free Afrobeats generator plays a beat in your browser: pick Tiwa Savage, Wizkid or Ayra Starr and hear the drum, bassline and chord groove.",
   "h1": "Afrobeats Generator",
   "dateModified": "2026-12-16",
-  "heroText": "Pick a style — Tiwa Savage, Wizkid or Ayra Starr — and this free Afrobeats Generator plays a matching drum pattern, bassline and chord melody. The sound changes the moment you switch presets.",
+  "heroText": "Pick a style: Tiwa Savage, Wizkid or Ayra Starr. This free Afrobeats Generator plays a matching drum pattern, bassline and chord melody. The sound changes the moment you switch presets.",
   "ctas": [
     {
       "label": "Make a beat now",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Where the idea comes from",
-          "body": "The approach began as an [open-source generator](https://github.com/AderonkeAdejare/afrobeat-generator) whose authors trace the genre from Nigeria's 1970s–80s Afrobeat, read 16 Dec 2026. That project needed a desktop music programming language installed; this one runs on a plain web page instead — no install, no account, nothing uploaded. If a beat doesn't sound right, [tell us what you heard](/contact/). [How the site handles your data](/privacy/)."
+          "body": "The approach began as an [open-source generator](https://github.com/AderonkeAdejare/afrobeat-generator) whose authors trace the genre from Nigeria's 1970s–80s Afrobeat, read 16 Dec 2026. That project needed a desktop music programming language installed; this one runs on a plain web page instead: no install, no account, nothing uploaded. If a beat doesn't sound right, [tell us what you heard](/contact/). [How the site handles your data](/privacy/)."
         },
         {
           "title": "Made for a quick backing",
-          "body": "Loop it under a verse, a hook or a short video clip — the backing an amateur producer reaches for when a session is open, without opening a full studio or a desktop beat maker."
+          "body": "Loop it under a verse, a hook or a short video clip: the backing an amateur producer reaches for when a session is open, without opening a full studio or a desktop beat maker."
         },
         {
           "title": "What it is not",
@@ -41,6 +41,7 @@
     },
     {
       "id": "examples",
+      "layout": "table",
       "title": "Hear the three presets",
       "body": "Hear how the three presets differ, each following the framing the [reference generator](https://github.com/AderonkeAdejare/afrobeat-generator) gives that artist, read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
       "items": [
@@ -61,7 +62,7 @@
     {
       "id": "closing",
       "title": "Hear it yourself",
-      "body": "The generator is right above — one click and you're making a beat. For the step-by-step path through presets, tempo, layers and export, see [how to make an Afrobeats beat](/how-to-make-an-afrobeats-beat/)."
+      "body": "The generator is right above. One click and you're making a beat. For the step-by-step path through presets, tempo, layers and export, see [how to make an Afrobeats beat](/how-to-make-an-afrobeats-beat/)."
     }
   ],
   "faq": [
@@ -71,7 +72,7 @@
     },
     {
       "question": "Does a preset use a real song by that artist?",
-      "answer": "No. Each preset is a groove in that artist's style — its own drums, bass and chords — not a sample of any recording. The names stand for real Afrobeats artists ([Ayra Starr, Wikipedia](https://en.wikipedia.org/wiki/Ayra_Starr), read 16 Dec 2026)."
+      "answer": "No. Each preset is a groove in that artist's style: its own drums, bass and chords, not a sample of any recording. The names stand for real Afrobeats artists ([Ayra Starr, Wikipedia](https://en.wikipedia.org/wiki/Ayra_Starr), read 16 Dec 2026)."
     },
     {
       "question": "Can I use the beat I make in my own music?",
@@ -84,7 +85,7 @@
   ],
   "endCta": {
     "title": "One click and you're playing",
-    "body": "The generator is right up the page — pick a style and the drum pattern, bassline and chord groove start playing."
+    "body": "The generator is right up the page. Pick a style and the drum pattern, bassline and chord groove start playing."
   },
   "schema": {
     "@context": "https://schema.org",
@@ -118,7 +119,7 @@
             "name": "Does a preset use a real song by that artist?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Each preset is a groove in that artist's style — its own drums, bass and chords — not a sample of any recording. The names stand for real Afrobeats artists (Ayra Starr, Wikipedia), read 16 Dec 2026."
+              "text": "No. Each preset is a groove in that artist's style: its own drums, bass and chords, not a sample of any recording. The names stand for real Afrobeats artists (Ayra Starr, Wikipedia), read 16 Dec 2026."
             }
           },
           {

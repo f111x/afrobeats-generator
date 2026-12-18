@@ -61,7 +61,10 @@
   --accent-ink: color-mix(in srgb, var(--text) 100%, var(--background));
   --accent-soft: rgba(232, 163, 61, 0.14);
   --accent-line: #6b5227;
-  --reading: 80ch; /* one reading measure for the whole page (see .band p / .lede) */
+  /* One reading measure for the whole page (see .band p / .lede). A px value, not
+     ch, so headings and body copy land on the same right edge: ch scales with the
+     element's own font-size, so a 56ch h2 and a 56ch p would still sit 390px apart. */
+  --reading: 543px; /* ≈ 64-68 body characters a line: the QA measure range is 45-75 */
   --secondary: #c98850;
   --secondary-ink: color-mix(in srgb, var(--text) 100%, var(--background));
   --secondary-soft: rgba(201, 136, 80, 0.14);
@@ -106,7 +109,7 @@
 .hero-band h1{font-size:clamp(30px,3.4vw,44px);line-height:1.12;margin:0 0 18px;text-wrap:balance}
 .band{padding-block:40px}
 .band-alt{background:var(--surface)}
-.band h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 14px;text-wrap:balance}
+.band h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 14px;text-wrap:balance;max-width:var(--reading)}
 .band p{font-size:18px;line-height:1.6;max-width:var(--reading);margin:0 0 14px;color:var(--text)}
 /* One reading measure for every block of text: the hero lede, the body copy and
    the long-page index share it, so a reader's right edge stops jumping block to
@@ -123,20 +126,25 @@
 .band-figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .band-figure figcaption{margin:10px 0 0;font-size:14px;color:var(--text-muted)}
 @media (max-width:900px){.band-row{grid-template-columns:1fr;gap:24px 0}.band-prose,.band-figure{grid-column:auto}}
-.band-item h3{font-size:19px;margin:0 0 8px}
-.band-item p{font-size:17px;margin:0}
-.faq-list{display:flex;flex-direction:column;gap:10px;max-width:80ch}
+.band-item h3{font-size:19px;margin:0 0 8px;max-width:var(--reading)}
+.band-item p{font-size:17px;margin:0;max-width:var(--reading)}
+/* A section's items may read as a table instead of a list: the row header is the item's
+   title, the cell its body. The table keeps the body copy's own measure. */
+.band-table{margin-top:20px;inline-size:auto;max-inline-size:100%}
+.band-table th{width:170px;font-size:17px}
+.band-table td{font-size:17px;line-height:1.6;max-inline-size:var(--reading)}
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:var(--reading)}
 .faq-item{background:var(--surface);border-radius:12px;padding:16px 20px}
 .band-alt .faq-item{background:var(--background)}
 .faq-item summary{cursor:pointer;font-weight:600;min-height:28px}
-.faq-item p{margin:10px 0 0;font-size:17px}
+.faq-item p{margin:10px 0 0;font-size:17px;max-width:var(--reading)}
 .page-cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;background:var(--accent);color:var(--on-accent);border-radius:10px;font-weight:600;text-decoration:none}
 
 /* ---- groove tool ---- */
 .groove-body{display:flex;flex-direction:column;gap:20px;padding:24px;background:var(--surface);border-radius:16px}
 .groove-input{display:flex;flex-direction:column;gap:10px;max-width:560px}
 .groove-label{font-weight:600;font-size:17px}
-.groove-select{appearance:none;width:100%;min-height:48px;padding:10px 40px 10px 14px;border:2px solid var(--field-edge);border-radius:10px;background-color:var(--background);color:var(--text);font-size:17px;background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 16px) 55%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.groove-select{appearance:none;width:100%;min-height:48px;padding:10px 40px 10px 14px;border:2px solid var(--field-edge);border-radius:10px;background-color:var(--background);color:var(--text);font-size:17px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9a98d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:calc(100% - 24px) 55%;background-size:12px 8px;background-repeat:no-repeat}
 .groove-select:hover{border-color:var(--accent)}
 .groove-select:focus-visible,.groove-start:focus-visible,.groove-play:focus-visible,.groove-download:focus-visible,.groove-reset:focus-visible,.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible,.faq-item summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .groove-hint,.groove-note,.groove-empty,.groove-meta{color:var(--text-muted);font-size:15px;margin:0}

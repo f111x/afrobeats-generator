@@ -11,6 +11,7 @@ type Section = {
   id: string;
   title?: string;
   body?: string;
+  layout?: "table";
   items?: Item[];
   media?: Media;
 };
@@ -92,16 +93,31 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </p>
               ) : null}
               {section.items?.length ? (
-                <div className="band-items">
-                  {section.items.map((item, itemIndex) => (
-                    <div className="band-item" key={`${section.id}-${itemIndex}`}>
-                      {item.title ? <h3>{item.title}</h3> : null}
-                      <p>
-                        <Inline text={item.body} />
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                section.layout === "table" ? (
+                  <table className="band-table">
+                    <tbody>
+                      {section.items.map((item, itemIndex) => (
+                        <tr key={`${section.id}-${itemIndex}`}>
+                          {item.title ? <th scope="row">{item.title}</th> : null}
+                          <td>
+                            <Inline text={item.body} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <div className="band-items">
+                    {section.items.map((item, itemIndex) => (
+                      <div className="band-item" key={`${section.id}-${itemIndex}`}>
+                        {item.title ? <h3>{item.title}</h3> : null}
+                        <p>
+                          <Inline text={item.body} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )
               ) : null}
             </>
           );
