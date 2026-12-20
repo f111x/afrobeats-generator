@@ -2,7 +2,7 @@
   "title": "How to Make an Afrobeats Beat in Your Browser",
   "description": "Make an Afrobeats beat in minutes: pick a style preset, adjust the tempo, preview the groove and export a WAV you can drop into your own session.",
   "h1": "How to Make an Afrobeats Beat",
-  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session: no software to install, nothing uploaded.",
+  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session: no software to install, nothing uploaded. This guide shows how to make an Afrobeats beat, from picking the style to the final export.",
   "ctas": [
     {
       "label": "Open the generator",
@@ -14,7 +14,7 @@
     {
       "id": "pick-a-style",
       "title": "Open the generator and pick a style",
-      "body": "Start on the [generator](/): one page that runs entirely in the browser. Choose one of three style presets: Tiwa Savage, Wizkid or Ayra Starr, each a different Afrobeats groove.",
+      "body": "Start on the [generator](/): one page that runs entirely in the browser. Choose one of three style presets: Tiwa Savage, Wizkid or Ayra Starr, each a different Afrobeats groove. These four steps are how to make an Afrobeats beat in your browser.",
       "items": [
         {
           "title": "Where the presets come from",
@@ -29,7 +29,7 @@
     {
       "id": "set-the-tempo",
       "title": "Step one: set the tempo and press Generate & Play",
-      "body": "Set the tempo anywhere in the 60–200 bpm range (the default is 60), then press Generate & Play to hear the groove at that speed.",
+      "body": "Set the tempo anywhere in the 60–200 bpm range (the default is 60), then press Generate & Play to hear the groove at that speed. The tempo is the first choice in how to make an Afrobeats beat, because it moves every layer at once.",
       "items": [
         {
           "title": "The speed changes the whole groove",
@@ -39,11 +39,16 @@
           "title": "Worked example",
           "body": "Leave the style on Tiwa Savage and play near the bottom of the range: the same pattern sits looser and more laid-back. Slide it toward the top and those same parts tighten and drive harder. The pattern is unchanged, the feel is not."
         }
-      ]
+      ],
+      "figure": {
+        "preset": "tiwa",
+        "caption": "The Tiwa Savage groove as the generator lays it out: 16 steps of drums, bassline, chord melody and the phrase loop, so you can see what a tempo change moves."
+      }
     },
     {
       "id": "shape-the-layers",
       "title": "Step two: toggle the layers while it plays",
+      "layout": "table",
       "body": "With the groove playing, toggle drums, bassline, melody and the phrase loop. Turning a layer off mid-groove is the fastest way to hear what that layer contributes.",
       "items": [
         {
@@ -82,7 +87,7 @@
     {
       "id": "export-the-wav",
       "title": "Step four: press export and take the file",
-      "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV, for example afrobeats-tiwa-groove.wav.",
+      "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV, for example afrobeats-tiwa-groove.wav. That file is how to make an Afrobeats beat yours: it leaves the page and lands on your device.",
       "items": [
         {
           "title": "Where it goes",
@@ -108,6 +113,7 @@
     {
       "id": "where-it-stops",
       "title": "Where the tool stops",
+      "aside": true,
       "body": "Afrobeats Generator is a groove maker, not a full song writer. If a beat does not sound right, tell us what you heard through the [contact form](/contact/): the style you chose, the tempo, and what you expected to hear instead.",
       "items": [
         {
@@ -133,7 +139,11 @@
           "title": "Made to dance",
           "body": "Most Afrobeats songs sit in a comfortable dancing tempo, with a bounce you can feel in the kick and the bassline."
         }
-      ]
+      ],
+      "figure": {
+        "preset": "ayra",
+        "caption": "Rhythm first: the Ayra Starr groove keeps its energy in the drums and bassline, with the chord melody sitting short behind them."
+      }
     },
     {
       "id": "how-the-sound-is-built",
@@ -157,7 +167,7 @@
     {
       "id": "where-it-comes-from",
       "title": "Where Afrobeats comes from",
-      "body": "Afrobeats grew in West Africa, mainly in Nigeria and Ghana, out of highlife, jùjú and palm-wine music, and through the hip-hop, R&B and dancehall that arrived in the 2000s and 2010s.",
+      "body": "Afrobeats grew in West Africa, mainly in Nigeria and Ghana, out of [highlife](https://en.wikipedia.org/wiki/Highlife), jùjú and palm-wine music, and through the hip-hop, R&B and dancehall that arrived in the 2000s and 2010s.",
       "items": [
         {
           "title": "Lagos and Accra",
@@ -172,7 +182,8 @@
     {
       "id": "afrobeats-vs-afrobeat",
       "title": "Afrobeats vs Afrobeat",
-      "body": "They are two different genres, one letter apart. Afrobeat (no s) is the 1970s Lagos music of Fela Kuti: long, political, jazz- and funk-driven. Afrobeats (with an s) is the modern pop genre this site plays.",
+      "layout": "table",
+      "body": "They are two different genres, one letter apart. Afrobeat (no s) is the 1970s Lagos music of [Fela Kuti](https://en.wikipedia.org/wiki/Fela_Kuti): long, political, jazz- and funk-driven. Afrobeats (with an s) is the modern pop genre this site plays.",
       "items": [
         {
           "title": "Afrobeat — Fela Kuti",
@@ -191,7 +202,7 @@
     {
       "id": "hear-it-on-the-generator",
       "title": "Hear it on the generator",
-      "body": "The visitor uses the Afrobeats beat generator in this browser: pick any one style — Tiwa Savage, Wizkid or Ayra Starr — hear the drums, bass and chord groove, change the tempo and export a WAV. [Open the generator](/).",
+      "body": "The visitor uses the Afrobeats beat generator in this browser: pick any one style — Tiwa Savage, Wizkid or Ayra Starr — hear the drums, bass and chord groove, and set the tempo the song asks for. [Open the generator](/).",
       "items": [
         {
           "title": "Pick a style, hear the groove",
@@ -200,10 +211,6 @@
         {
           "title": "Adjust the tempo",
           "body": "Slide from 60 to 200 bpm and the drums, bass and melody move together, so the feel changes with the speed."
-        },
-        {
-          "title": "Export a WAV",
-          "body": "Render the current style, tempo and layers to a downloadable WAV and drop it into your own session."
         }
       ]
     },
@@ -218,7 +225,7 @@
         },
         {
           "title": "Is Afrobeats the same as Afrobeat?",
-          "body": "No. Afrobeat is Fela Kuti's 1970s jazz-funk; Afrobeats is today's West African pop. One final s separates them."
+          "body": "No. They are two different genres, one letter apart; the comparison above tells them apart."
         },
         {
           "title": "Where did Afrobeats come from?",
@@ -226,7 +233,7 @@
         },
         {
           "title": "Can I make Afrobeats myself?",
-          "body": "Yes. Use the generator above: pick a style, set a tempo and export the groove as a WAV."
+          "body": "Yes. Use the generator above: pick a style, set a tempo, then follow step four to take the file. The four steps above are how to make an Afrobeats beat on your own."
         }
       ]
     }
