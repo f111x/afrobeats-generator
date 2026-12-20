@@ -1,0 +1,135 @@
+{
+  "title": "What Is Afrobeats? And How It Differs From Afrobeat",
+  "description": "Afrobeats is the danceable Afro-fusion sound behind Wizkid, Davido and Tems. Learn its origins, groove, and how it differs from Fela Kuti's Afrobeat.",
+  "h1": "What Is Afrobeats?",
+  "heroText": "Afrobeats is the family of danceable Afro-fusion genres built around a swung drum groove. It is the chart sound behind artists like Wizkid, Davido and Tems — and it is not the same as Fela Kuti's Afrobeat.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-makes-it-afrobeats",
+      "title": "What makes it Afrobeats",
+      "body": "Every Afrobeats track is built on the same core: a swung drum pattern that makes you move, with bass, melody and vocal chops sitting on top. The genre grew up in Nigeria, Ghana and the UK, and from the 2000s on it became the pop sound of the wider diaspora.",
+      "items": [
+        {
+          "title": "A family, not one sound",
+          "body": "It covers several Afro-fusion styles — Afropop, Afroswing and more — that share the same drum-and-bass centre. What makes a track Afrobeats is the groove, not a single production trick."
+        },
+        {
+          "title": "Made to dance",
+          "body": "The rhythm does the work. Change the drum pattern and the whole feel changes; the melody follows the groove rather than the other way round."
+        }
+      ]
+    },
+    {
+      "id": "where-it-comes-from",
+      "title": "Where it comes from",
+      "body": "The story runs through three moments: Fela Kuti's 1970s Afrobeat in Lagos, the 1990s Afropop and Afroswing that grew in UK and Lagos clubs, and the 2010s chart boom that made Afrobeats an umbrella word. For the history of the genre, see [Wikipedia's Afrobeats article](https://en.wikipedia.org/wiki/Afrobeats).",
+      "items": [
+        {
+          "title": "1970s: Fela Kuti's Afrobeat",
+          "body": "From Lagos in the 1970s, Fela Kuti's Afrobeat laid the rhythmic foundation. Its drums and horns carried into the club music that followed."
+        },
+        {
+          "title": "1990s: Afropop and Afroswing",
+          "body": "In London and Lagos, producers and vocalists folded those rhythms into hip-hop, R&B and dancehall. The result was a faster, shorter, more club-ready sound that travelled through the diaspora."
+        },
+        {
+          "title": "2010s: the umbrella word",
+          "body": "By the 2010s, 'Afrobeats' was the label for the chart sound behind Wizkid, Davido, Burna Boy, Tems, Tiwa Savage and Ayra Starr — a family of grooves rather than one artist's style."
+        }
+      ]
+    },
+    {
+      "id": "what-the-groove-sounds-like",
+      "title": "What the groove sounds like",
+      "body": "Listen to any Afrobeats track and the same four elements are doing the work: a swung kick-and-snare pattern, syncopated hi-hats, a melodic bassline, and short vocal-chop phrases hanging over the beat.",
+      "items": [
+        {
+          "title": "Drums",
+          "body": "A kick and snare land on a swung pattern — the kick pushes the groove forward while the snare or rim answers. Syncopated hi-hats fill the space between, so the rhythm feels loose and locked at once."
+        },
+        {
+          "title": "Bass",
+          "body": "A melodic bassline carries the low end. It is not just a root note: it moves with the chord path and locks into the kick, which is what gives the groove its weight."
+        },
+        {
+          "title": "Vocal chops",
+          "body": "Short vocal-chop phrases — a word, a syllable, a breath — hang over the beat like a hook. They are part of the production texture rather than a lead vocal."
+        }
+      ]
+    },
+    {
+      "id": "tempo-and-feel",
+      "title": "Tempo and feel",
+      "body": "Afrobeats sits more on feel than on speed. The generator runs 60–200 bpm with 60 as the default, so the same groove can be slowed down for a laid-back feel or driven up for more energy.",
+      "items": [
+        {
+          "title": "Feel over speed",
+          "body": "The tempo sets the pocket; the swung drums set the feel. Two tracks at the same bpm can feel completely different, and the same groove can work slow or fast depending on how the drums swing."
+        },
+        {
+          "title": "Try it in the generator",
+          "body": "Open the [generator](/), leave the default tempo, and hear the groove sit. Then slide the tempo up and down to hear the same pattern change character."
+        }
+      ]
+    },
+    {
+      "id": "afrobeats-vs-afrobeat",
+      "title": "Afrobeats vs Afrobeat",
+      "body": "They are two different genres, one letter apart. Fela Kuti's 1970s Afrobeat is the ancestor; Afrobeats is the younger, more danceable descendant that travelled through UK and Lagos clubs. For the distinction, see [Wikipedia's Afrobeat article](https://en.wikipedia.org/wiki/Afrobeat).",
+      "items": [
+        {
+          "title": "Afrobeat (no s)",
+          "body": "Horn-driven, politically charged, with long tracks and jazz- and funk-inflected rhythms. It was the sound of Fela Kuti's Lagos in the 1970s."
+        },
+        {
+          "title": "Afrobeats (with s)",
+          "body": "Built for short, chart-ready songs with a swung groove at the centre. It keeps the final s even in the singular, and it is what plays in clubs and on radio today."
+        },
+        {
+          "title": "The quick test",
+          "body": "If it has horns, long political lyrics and no s, it is Afrobeat. If it has a swung drum groove, short vocal chops and an s, it is Afrobeats."
+        }
+      ]
+    },
+    {
+      "id": "hear-it-now",
+      "title": "Hear it now",
+      "body": "Hear the groove for yourself. The [generator](/)'s three presets are named for artists — Tiwa Savage, Wizkid and Ayra Starr — but each draws on Afrobeats style conventions, not on any artist's recordings. The names are a shorthand for the style, and they imply no artist or official endorsement.",
+      "items": [
+        {
+          "title": "Presets are style, not recordings",
+          "body": "A preset named Tiwa Savage does not reproduce a Tiwa Savage song. It is a groove in the style that name represents, built from the same drum, bass and melody conventions the generator uses for every preset."
+        },
+        {
+          "title": "Build your own",
+          "body": "Want to make your own groove? The [step-by-step guide](/how-to-make-an-afrobeats-beat/) shows how to pick a style, set a tempo, shape the layers and export a WAV you can drop into your own session."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a preset use a real song by that artist?",
+      "answer": "No. Each preset draws on Afrobeats style conventions rather than a recording, so a preset named after an artist is a groove in that style — not a reproduction of that artist's song."
+    },
+    {
+      "question": "What tempo should I use?",
+      "answer": "Start at the default 60 bpm and adjust until the groove sits the way you want. There is no wrong tempo — the feel is what you are tuning."
+    },
+    {
+      "question": "What's the difference between the presets?",
+      "answer": "Each preset is a different groove — a different drum pattern, bassline and melody path — even though all three share the same Afrobeats family sound. Switch between them in the generator to hear what changes."
+    },
+    {
+      "question": "Can I use the exported groove in my own project?",
+      "answer": "Yes. The generator exports a stereo WAV or MP3 that downloads to your device, ready to drop into a DAW, a video editor, or wherever you build the rest of your track."
+    }
+  ]
+}

@@ -162,6 +162,17 @@
       "navLabel": "How-To",
       "lastModified": "2026-12-19",
       "canonical": "/how-to-make-an-afrobeats-beat/"
+    },
+    {
+      "path": "/what-is-afrobeats/",
+      "contentKey": "what-is-afrobeats",
+      "role": "guide",
+      "title": "What Is Afrobeats? And How It Differs From Afrobeat",
+      "description": "Afrobeats is the danceable Afro-fusion sound behind Wizkid, Davido and Tems. Learn its origins, groove, and how it differs from Fela Kuti's Afrobeat.",
+      "index": true,
+      "navLabel": "What is Afrobeats",
+      "lastModified": "2026-12-20",
+      "canonical": "/what-is-afrobeats/"
     }
   ],
   "nav": [
@@ -172,6 +183,10 @@
     {
       "label": "How to Make an Afrobeats Beat",
       "href": "/how-to-make-an-afrobeats-beat/"
+    },
+    {
+      "label": "What is Afrobeats",
+      "href": "/what-is-afrobeats/"
     }
   ],
   "navGroups": [],
