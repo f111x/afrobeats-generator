@@ -11,8 +11,85 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload when a hashed chunk from the page's deploy is gone: the
+// next deploy keeps those files, so this covers the open tab. It happens only
+// while the visitor has not started working — once they have, a reload would
+// throw away their files, edits and results, so the tool says what happened and
+// offers Retry instead, and the page keeps everything that is already there.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+try{
+var TOOLS="[data-capability],[data-operation],[data-tool-input],[data-tool-output]";
+var ROOTS="[data-capability],[data-operation]";
+var reloadKey="shipsite-chunk-reload:"+location.pathname;
+var interacted=false;
+var announced=false;
+
+// Interaction is recorded in the capture phase, ahead of the page's own
+// handlers, so a tool action, a keystroke, a paste or a drop counts even when
+// the handler it belongs to sits on the missing chunk.
+var TYPES=["input","change","paste","drop"];
+for(var i=0;i<TYPES.length;i++){addEventListener(TYPES[i],function(){interacted=true},true)}
+function insideTool(target){return Boolean(target&&target.closest&&target.closest(TOOLS))}
+addEventListener("click",function(e){if(insideTool(e.target))interacted=true},true);
+addEventListener("submit",function(e){if(insideTool(e.target))interacted=true},true);
+
+function autoReload(){
+try{if(sessionStorage.getItem(reloadKey))return;sessionStorage.setItem(reloadKey,"1")}catch(err){return}
+location.reload()
+}
+
+function banner(){
+var wrap=document.createElement("div");
+wrap.setAttribute("role","alert");
+wrap.setAttribute("data-chunk-recovery","");
+wrap.style.cssText="box-sizing:border-box;border:1px solid var(--bad-line,var(--accent-line));background:var(--bad-soft,rgba(217,123,108,.16));color:var(--bad-ink,var(--text));padding:var(--space-s,1rem) var(--space-m,1.5rem);margin:0 0 var(--space-m,1.5rem);border-radius:var(--radius,8px);font-size:var(--step-0,1rem);line-height:1.5;font-family:inherit;";
+var title=document.createElement("strong");
+title.textContent="This tool could not finish loading.";
+title.style.cssText="display:block;margin:0 0 var(--space-2xs,.5rem);font-size:var(--step-1,1.2rem);font-weight:700;color:var(--bad-ink,var(--text));";
+var detail=document.createElement("p");
+detail.textContent="Its code stopped loading partway through. What you have entered, edited or produced is still here, and nothing is cleared. Retrying loads the tool again.";
+detail.style.cssText="margin:0 0 var(--space-s,1rem);";
+var retry=document.createElement("button");
+retry.type="button";
+retry.textContent="Retry";
+retry.setAttribute("data-chunk-retry","");
+retry.style.cssText="box-sizing:border-box;display:inline-flex;align-items:center;min-block-size:var(--ss-control,44px);padding-inline:var(--space-m,1.5rem);border:0;border-radius:var(--radius-control,var(--radius,8px));background:var(--bad,var(--accent));color:var(--on-accent,Canvas);font:inherit;font-weight:600;cursor:pointer;";
+retry.addEventListener("click",function(){location.reload()});
+wrap.appendChild(title);
+wrap.appendChild(detail);
+wrap.appendChild(retry);
+return wrap
+}
+
+function toolRoots(){
+var nodes=document.querySelectorAll(TOOLS);
+var roots=[];
+for(var i=0;i<nodes.length;i++){
+var root=nodes[i].closest(ROOTS)||nodes[i];
+if(roots.indexOf(root)===-1)roots.push(root)
+}
+return roots
+}
+
+function recover(){
+if(!interacted){autoReload();return}
+if(announced)return;
+announced=true;
+var roots=toolRoots();
+if(!roots.length){if(document.body)document.body.insertBefore(banner(),document.body.firstChild);return}
+for(var i=0;i<roots.length;i++){roots[i].insertBefore(banner(),roots[i].firstChild)}
+}
+
+addEventListener("error",function(e){
+var t=e.target;
+if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;
+if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)recover()
+},true);
+addEventListener("unhandledrejection",function(e){
+var r=e.reason;
+if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))recover()
+});
+}catch(err){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
