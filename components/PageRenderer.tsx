@@ -11,8 +11,99 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload, and only before the visitor interacts: a hashed chunk
+// from the page's deploy is gone (the next deploy keeps those files; this
+// covers the open tab). After interaction the page keeps files, edits and
+// results, shows a visible error and lets the visitor retry in place.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+  try {
+    var key = "shipsite-chunk-reload:" + location.pathname;
+    var interacted = false;
+    var reloaded = false;
+    var banner = null;
+    var failed = null;
+    var retried = 0;
+
+    // Capture tool actions and data entry in the capture phase, ahead of the
+    // page's own handlers, so a recovery reload never runs once the visitor
+    // has started working and files, edits and results are on the page.
+    var isToolNode = function (node) {
+      return !!(node && node.closest && node.closest("[data-capability],[data-operation],form,button,input,select,textarea,label,summary"));
+    };
+    var mark = function () { interacted = true; };
+    addEventListener("click", function (e) { if (isToolNode(e.target)) interacted = true; }, true);
+    ["input", "change", "paste", "drop"].forEach(function (type) {
+      addEventListener(type, mark, true);
+    });
+
+    // One recovery reload, and only before interaction: an open tab still on
+    // an older deploy where nothing of the visitor's is on the page yet.
+    function recover() {
+      if (interacted || reloaded) return false;
+      try {
+        if (sessionStorage.getItem(key)) return false;
+        sessionStorage.setItem(key, "1");
+      } catch (e) { return false; }
+      reloaded = true;
+      location.reload();
+      return true;
+    }
+
+    // A chunk that fails after interaction must not reload the page: keep the
+    // visitor's work in place and offer a visible retry instead.
+    function report(resource) {
+      if (resource && !failed) failed = resource;
+      // A fresh page before any interaction is the one recovery path: the
+      // reload re-fetches the missing chunk itself. In every other case
+      // (interaction already happened, or the one recovery reload already
+      // ran and the chunk is still gone) keep the page and everything on it
+      // and offer a visible in-place retry instead of a silent break.
+      if (recover()) return;
+      if (banner) return;
+      banner = document.createElement("div");
+      banner.id = "shipsite-chunk-error";
+      banner.setAttribute("role", "alert");
+      banner.setAttribute("aria-live", "assertive");
+      banner.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;box-sizing:border-box;max-width:min(92vw,560px);padding:12px 14px;border-radius:10px;border:1px solid #3a2f23;background:#241d16;color:#f3ead9;font:13.5px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4)";
+      var text = document.createElement("span");
+      text.textContent = "A part of this page could not be loaded. Your work is still here.";
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Retry";
+      button.style.cssText = "margin-left:8px;padding:6px 12px;border-radius:7px;border:0;background:#e8a33d;color:#171310;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;cursor:pointer";
+      button.addEventListener("click", function () {
+        retried += 1;
+        if (retried === 1 && failed) {
+          // First retry: re-request the failed file in place, no page reload,
+          // so the visitor's work is never disturbed.
+          var parent = failed.parentNode || document.head || document.documentElement;
+          if (parent) {
+            try {
+              parent.appendChild(failed.cloneNode(false));
+              return;
+            } catch (err) { /* fall through to a fresh page */ }
+          }
+        }
+        // The file still will not load; a fresh page is the recovery left.
+        location.reload();
+      });
+      banner.appendChild(text);
+      banner.appendChild(button);
+      (document.body || document.documentElement).appendChild(banner);
+    }
+
+    addEventListener("error", function (e) {
+      var t = e.target;
+      if (!t || (t.tagName !== "SCRIPT" && t.tagName !== "LINK")) return;
+      if (String(t.src || t.href || "").indexOf("/_next/static/") >= 0) report(t);
+    }, true);
+
+    addEventListener("unhandledrejection", function (e) {
+      var r = e.reason;
+      if (r && (r.name === "ChunkLoadError" || /ChunkLoadError|Loading chunk .+ failed/.test(String((r && r.message) || r)))) report(null);
+    });
+  } catch (e) {}
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

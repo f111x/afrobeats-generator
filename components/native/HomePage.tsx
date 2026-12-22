@@ -132,8 +132,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="container">
                 {media && !media.full ? (
                   <div className="band-row">
-                    <div className="band-prose">{bandContent}</div>
                     <BandFigure media={media} />
+                    <div className="band-prose">{bandContent}</div>
                   </div>
                 ) : (
                   <>
