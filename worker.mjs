@@ -220,12 +220,22 @@ async function apiRoute(request, env) {
     const WORKER_ONLY_NAMES = ["pur" + "chase", "re" + "fund"];
     if (WORKER_ONLY_NAMES.includes(name)) return json({ ok: false, reason: "recorded_by_worker" }, 400);
     const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : "";
+    // The visitor's page is reported in the body (the client records the page it
+    // is on). The request path here is the API route itself, so using it would
+    // store every event as /api/_site/events and lose route attribution.
+    const eventPath = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 256) : path.slice(0, 256);
     try {
       const db = env.DB;
       if (db) {
+        // shipsite_events is the contract's shape (migrations/0001_init.sql):
+        // id, name, path, props (JSON text), sid, occurred_at (ISO). The column
+        // is occurred_at, not received_at: an INSERT that named the old column
+        // threw on every event and this try/catch swallowed it, so the route
+        // answered 202 while nothing was written (2026-12-1x, production table
+        // already carried occurred_at).
         const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, received_at) VALUES (?, ?, ?, ?, ?, ?)")
-          .bind(id, name.slice(0, 64), path.slice(0, 256), JSON.stringify(body?.props ?? {}).slice(0, 20000), sid, new Date().toISOString()).run();
+        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(id, name.slice(0, 64), eventPath, JSON.stringify(body?.props ?? {}).slice(0, 20000), sid, new Date().toISOString()).run();
       }
     } catch (err) {
       console.warn("shipsite-events-store-failed", err?.message ?? err);
