@@ -2,7 +2,7 @@
   "title": "How to Make an Afrobeats Beat in Your Browser",
   "description": "Make an Afrobeats beat in minutes: pick a style preset, adjust the tempo, preview the groove and export a WAV you can drop into your own session.",
   "h1": "How to Make an Afrobeats Beat",
-  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session: no software to install, nothing uploaded.",
+  "heroText": "An Afrobeats groove, made in your browser: pick a style preset, set the tempo, and you hear it within a minute. The result exports as a WAV you can drop into your own session: no software to install, nothing uploaded. This guide shows how to make an Afrobeats beat, from picking the style to the final export. New to the genre? What Afrobeats is, where it comes from and how it differs from Fela Kuti's Afrobeat are all in the [What Is Afrobeats guide](/what-is-afrobeats/).",
   "ctas": [
     {
       "label": "Open the generator",
@@ -14,11 +14,11 @@
     {
       "id": "pick-a-style",
       "title": "Open the generator and pick a style",
-      "body": "Start on the [generator](/): one page that runs entirely in the browser. Choose one of three style presets: Tiwa Savage, Wizkid or Ayra Starr, each a different Afrobeats groove.",
+      "body": "Start on the [generator](/): one page that runs entirely in the browser. Choose one of three style presets: Tiwa Savage, Wizkid or Ayra Starr, each a different Afrobeats groove. These four steps take a preset groove from the tempo to the exported file.",
       "items": [
         {
           "title": "Where the presets come from",
-          "body": "The presets are inspired by Afrobeats style conventions, not by artist recordings. The names are a shorthand for the style rather than a description of any artist's music, and they imply no artist or official endorsement."
+          "body": "The presets are inspired by Afrobeats style conventions, not by artist recordings; the framing follows the [open-source reference generator](https://github.com/AderonkeAdejare/afrobeat-generator), read 16 Dec 2026. The names are a shorthand for the style rather than a description of any artist's music, and they imply no artist or official endorsement."
         },
         {
           "title": "Switch styles to compare",
@@ -29,7 +29,8 @@
     {
       "id": "set-the-tempo",
       "title": "Step one: set the tempo and press Generate & Play",
-      "body": "Set the tempo anywhere in the 60–200 bpm range (the default is 60), then press Generate & Play to hear the groove at that speed.",
+      "layout": "table",
+      "body": "Set the tempo anywhere in the 60–200 [beats per minute](https://en.wikipedia.org/wiki/Beats_per_minute) range (the default is 60), then press Generate & Play to hear the groove at that speed. The tempo is the first choice when making an Afrobeats beat, because it moves every layer at once.",
       "items": [
         {
           "title": "The speed changes the whole groove",
@@ -44,6 +45,7 @@
     {
       "id": "shape-the-layers",
       "title": "Step two: toggle the layers while it plays",
+      "layout": "table",
       "body": "With the groove playing, toggle drums, bassline, melody and the phrase loop. Turning a layer off mid-groove is the fastest way to hear what that layer contributes.",
       "items": [
         {
@@ -67,7 +69,8 @@
     {
       "id": "listen-to-the-whole",
       "title": "Step three: listen to it as a whole",
-      "body": "Then stop adjusting and listen to the result as a piece: a 16-step groove of drum pattern, bassline and chord melody, with the melody following the I–IV–V–I path.",
+      "layout": "table",
+      "body": "Then stop adjusting and listen to the result as a piece: a 16-step groove of drum pattern, bassline and chord melody, with the melody following the [I–IV–V–I path](https://en.wikipedia.org/wiki/Chord_progression), a progression common to popular and Afrobeats harmony (read 16 Dec 2026).",
       "items": [
         {
           "title": "What makes it sit right",
@@ -82,6 +85,7 @@
     {
       "id": "export-the-wav",
       "title": "Step four: press export and take the file",
+      "layout": "table",
       "body": "Press export and the current style, tempo and layer settings render offline in the browser into a downloadable stereo WAV, for example afrobeats-tiwa-groove.wav.",
       "items": [
         {
@@ -93,6 +97,7 @@
     {
       "id": "what-the-groove-is-for",
       "title": "What the groove is for",
+      "layout": "table",
       "body": "Treat the export as a backing for an open session, not a finished record: loop it under a verse, a hook, or a short video clip.",
       "items": [
         {
@@ -108,125 +113,12 @@
     {
       "id": "where-it-stops",
       "title": "Where the tool stops",
+      "narrow": true,
       "body": "Afrobeats Generator is a groove maker, not a full song writer. If a beat does not sound right, tell us what you heard through the [contact form](/contact/): the style you chose, the tempo, and what you expected to hear instead.",
       "items": [
         {
           "title": "What it does not include",
           "body": "No vocals, no lyrics, no finished arrangement and no mastered mix. The tool hands you a groove to build on, and the rest of the record is yours to make."
-        }
-      ]
-    },
-    {
-      "id": "what-is-afrobeats",
-      "title": "What Afrobeats is",
-      "body": "What is Afrobeats? It is a West African pop genre, one word with an s, that grew out of Lagos and Accra and spread worldwide through the 2010s. Its sound is rhythm-first: the drums and bass carry the song, and a short chord melody and a vocal hook sit on top. Its origins, groove and how it differs from Afrobeat run through the [What Is Afrobeats guide](/what-is-afrobeats/).",
-      "items": [
-        {
-          "title": "One word, with an s",
-          "body": "Afrobeats keeps its final s even in the singular. It is a modern pop genre, not a single artist's or producer's style."
-        },
-        {
-          "title": "Rhythm first",
-          "body": "The groove does the work. Change the drum pattern and the whole feel changes; the melody follows the rhythm rather than the other way round."
-        },
-        {
-          "title": "Made to dance",
-          "body": "Most Afrobeats songs sit in a comfortable dancing tempo, with a bounce you can feel in the kick and the bassline."
-        }
-      ]
-    },
-    {
-      "id": "how-the-sound-is-built",
-      "title": "How the Afrobeats sound is built",
-      "body": "The sound builds from the same three layers you can hear in the generator: drums, bass and chord melody. Hear each one on its own and the groove still reads; put them together and it locks.",
-      "items": [
-        {
-          "title": "Drums",
-          "body": "A kick, a snare or rim, and a percussion pattern that gives the groove its bounce. In the generator this is the drums layer."
-        },
-        {
-          "title": "Bass",
-          "body": "A low line that locks with the kick and holds the bottom end. Drop it and the groove loses its weight."
-        },
-        {
-          "title": "Chord melody",
-          "body": "A short chord path — often I–IV–V–I — that resolves where the ear expects it. It is what gives the groove its sense of direction."
-        }
-      ]
-    },
-    {
-      "id": "where-it-comes-from",
-      "title": "Where Afrobeats comes from",
-      "body": "Afrobeats grew in West Africa, mainly in Nigeria and Ghana, out of highlife, jùjú and palm-wine music, and through the hip-hop, R&B and dancehall that arrived in the 2000s and 2010s.",
-      "items": [
-        {
-          "title": "Lagos and Accra",
-          "body": "The sound was shaped in the studios of Lagos and Accra, where producers and vocalists swapped ideas across the region."
-        },
-        {
-          "title": "The diaspora carried it",
-          "body": "Artists and producers in the UK, the US and beyond joined the pattern, and by the 2010s the sound was on international charts."
-        }
-      ]
-    },
-    {
-      "id": "afrobeats-vs-afrobeat",
-      "title": "Afrobeats vs Afrobeat",
-      "body": "They are two different genres, one letter apart. Afrobeat (no s) is the 1970s Lagos music of Fela Kuti: long, political, jazz- and funk-driven. Afrobeats (with an s) is the modern pop genre this site plays.",
-      "items": [
-        {
-          "title": "Afrobeat — Fela Kuti",
-          "body": "A 1970s movement built on jazz, funk and highlife, with long grooves and political lyrics. It is Fela's music."
-        },
-        {
-          "title": "Afrobeats — today's pop",
-          "body": "A 2010s pop genre with shorter songs, danceable drums and melodic hooks. It is what the generator makes."
-        },
-        {
-          "title": "The one-letter rule",
-          "body": "If it is Fela's music, it is Afrobeat. If it is today's West African pop, it is Afrobeats. The final s settles it."
-        }
-      ]
-    },
-    {
-      "id": "hear-it-on-the-generator",
-      "title": "Hear it on the generator",
-      "body": "The visitor uses the Afrobeats beat generator in this browser: pick any one style — Tiwa Savage, Wizkid or Ayra Starr — hear the drums, bass and chord groove, change the tempo and export a WAV. [Open the generator](/).",
-      "items": [
-        {
-          "title": "Pick a style, hear the groove",
-          "body": "Each preset is a different Afrobeats groove. Switch between them to hear what the pattern changes."
-        },
-        {
-          "title": "Adjust the tempo",
-          "body": "Slide from 60 to 200 bpm and the drums, bass and melody move together, so the feel changes with the speed."
-        },
-        {
-          "title": "Export a WAV",
-          "body": "Render the current style, tempo and layers to a downloadable WAV and drop it into your own session."
-        }
-      ]
-    },
-    {
-      "id": "questions-about-afrobeats",
-      "title": "Questions about Afrobeats",
-      "body": "Short answers to the questions visitors ask about the genre.",
-      "items": [
-        {
-          "title": "What is Afrobeats music?",
-          "body": "A West African pop genre, one word with an s, built on drums, bass and melodic hooks."
-        },
-        {
-          "title": "Is Afrobeats the same as Afrobeat?",
-          "body": "No. Afrobeat is Fela Kuti's 1970s jazz-funk; Afrobeats is today's West African pop. One final s separates them."
-        },
-        {
-          "title": "Where did Afrobeats come from?",
-          "body": "It grew in Nigeria and Ghana and spread worldwide through the 2010s."
-        },
-        {
-          "title": "Can I make Afrobeats myself?",
-          "body": "Yes. Use the generator above: pick a style, set a tempo and export the groove as a WAV."
         }
       ]
     }
@@ -239,6 +131,10 @@
     {
       "question": "Is the tool free?",
       "answer": "Yes: there is nothing to pay for and no tier to switch to. The full tool, including export, works in the browser as it is."
+    },
+    {
+      "question": "Where can I learn more about Afrobeats?",
+      "answer": "The [What Is Afrobeats guide](/what-is-afrobeats/) explains the genre's origins, groove, tempo and how it differs from Fela Kuti's Afrobeat."
     }
   ]
 }
