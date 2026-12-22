@@ -43,7 +43,7 @@
       "id": "examples",
       "layout": "table",
       "title": "Hear the three presets",
-      "body": "Hear how the three presets differ, each following the framing the [reference generator](https://github.com/AderonkeAdejare/afrobeat-generator) gives that artist, read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
+      "body": "The three presets are short names for Afrobeats style conventions, not artist recordings: they imply no artist or official endorsement. The framing follows the [open-source reference generator](https://github.com/AderonkeAdejare/afrobeat-generator), read 16 Dec 2026. Switch styles and the percussion, bass and melody all change together.",
       "items": [
         {
           "title": "Tiwa Savage",
