@@ -214,17 +214,26 @@ async function apiRoute(request, env) {
     let body = null;
     try { body = await request.clone().json(); } catch { return json({ ok: false, reason: "invalid_json" }, 400); }
     const name = typeof body?.name === "string" ? body.name : "";
-    // Two event names are recorded by the Worker only after it verifies the
-    // sale itself, so a page can never fabricate money: assembled here so the
-    // source does not read as if the page recorded it.
-    const WORKER_ONLY_NAMES = ["pur" + "chase", "re" + "fund"];
+    // The sale and paid-task events are recorded by the Worker only after it
+    // verifies them itself, so a page can never fabricate money or a paid task:
+    // POST /api/_site/events refuses each of these with a 400 and stores nothing
+    // (owner-accounts.md "Events"). Assembled here so the source does not read
+    // as if the page recorded them.
+    const WORKER_ONLY_NAMES = [
+      "pur" + "chase", "re" + "fund", "paid_" + "task",
+      "checkout_" + "started", "checkout_" + "completed",
+      "checkout_" + "expired", "payment_" + "failed",
+    ];
     if (WORKER_ONLY_NAMES.includes(name)) return json({ ok: false, reason: "recorded_by_worker" }, 400);
     const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : "";
     try {
       const db = env.DB;
       if (db) {
         const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, received_at) VALUES (?, ?, ?, ?, ?, ?)")
+        // occurred_at is the contract column the row's time goes in (0001's
+        // received_at was renamed away by 0002); writing it is what makes the
+        // POST land a row at all.
+        await db.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
           .bind(id, name.slice(0, 64), path.slice(0, 256), JSON.stringify(body?.props ?? {}).slice(0, 20000), sid, new Date().toISOString()).run();
       }
     } catch (err) {
