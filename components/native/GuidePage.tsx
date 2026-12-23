@@ -4,7 +4,14 @@ import { Inline } from "@/components/site/Inline";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Item = { title?: string; body?: string };
-type Section = { id: string; title?: string; body?: string; items?: Item[] };
+type Section = {
+  id: string;
+  title?: string;
+  body?: string;
+  layout?: "table";
+  narrow?: boolean;
+  items?: Item[];
+};
 type Cta = { label?: string; href?: string; primary?: boolean };
 type FaqEntry = { question: string; answer?: string };
 type Page = {
@@ -63,7 +70,7 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
           <section
             key={section.id}
             id={section.id}
-            className={`band${index % 2 === 0 ? " band-alt" : ""}`}
+            className={`band${index % 2 === 0 ? " band-alt" : ""}${section.narrow ? " band-narrow" : ""}`}
             aria-labelledby={`${section.id}-title`}
           >
             <div className="container">
@@ -74,16 +81,31 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
                 </p>
               ) : null}
               {section.items?.length ? (
-                <div className="band-items">
-                  {section.items.map((item, itemIndex) => (
-                    <div className="band-item" key={`${section.id}-${itemIndex}`}>
-                      {item.title ? <h3>{item.title}</h3> : null}
-                      <p>
-                        <Inline text={item.body} />
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                section.layout === "table" ? (
+                  <table className="band-table">
+                    <tbody>
+                      {section.items.map((item, itemIndex) => (
+                        <tr key={`${section.id}-${itemIndex}`}>
+                          {item.title ? <th scope="row">{item.title}</th> : null}
+                          <td>
+                            <Inline text={item.body} />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <div className="band-items">
+                    {section.items.map((item, itemIndex) => (
+                      <div className="band-item" key={`${section.id}-${itemIndex}`}>
+                        {item.title ? <h3>{item.title}</h3> : null}
+                        <p>
+                          <Inline text={item.body} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )
               ) : null}
             </div>
           </section>
