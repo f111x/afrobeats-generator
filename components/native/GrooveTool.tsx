@@ -15,6 +15,7 @@ import {
   type StyleId,
 } from "@/lib/groove";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Phase = "empty" | "ready" | "working" | "success" | "error";
 
@@ -210,6 +211,10 @@ export function GrooveTool({ strings: t }: { strings: UiStrings }) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    // Record the export at the moment the download starts, on the site's own
+    // record (the kit's click delegation would only catch a click on an
+    // in-page control; a programmatic anchor download reports nothing).
+    track("export", { format: "wav" });
   }, []);
 
   const reset = useCallback(() => {
