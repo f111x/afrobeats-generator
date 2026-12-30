@@ -1,6 +1,6 @@
 {
   "title": "Free Afrobeats Generator — Make an Afrobeats Beat in Your Browser",
-  "description": "This free Afrobeats generator plays a beat in your browser: pick Tiwa Savage, Wizkid or Ayra Starr and hear the drum, bassline and chord groove.",
+  "description": "This free Afrobeats generator plays a beat in your browser: pick a preset — Tiwa Savage, Wizkid or Ayra Starr — and hear the drum, bassline and chord groove.",
   "h1": "Afrobeats Generator",
   "dateModified": "2026-12-16",
   "heroText": "Pick a style: Tiwa Savage, Wizkid or Ayra Starr. This free Afrobeats Generator plays a matching drum pattern, bassline and chord melody. The sound changes the moment you switch presets.",
@@ -81,6 +81,18 @@
     {
       "question": "Who runs this site?",
       "answer": "An independent site run by its owner, with no name."
+    },
+    {
+      "question": "Is this Afrobeats generator free?",
+      "answer": "Yes. It is free with no account and no install: the groove is synthesized in your browser, and the result exports as a WAV you can use in your own tracks, videos or posts."
+    },
+    {
+      "question": "Can I use it as an Afrobeats beat maker for a quick backing?",
+      "answer": "Yes. It is a groove maker: pick a style preset, set the tempo anywhere in the 60–200 bpm range, and you get a drum pattern, bassline and chord groove to work over. It is not a full song writer — no vocals, lyrics or mastered mix."
+    },
+    {
+      "question": "Is it an AI Afrobeats generator?",
+      "answer": "It follows Afrobeats conventions by rule rather than by a trained model: a swung kick-and-snare pattern, syncopated hi-hats, a melodic bassline and a melody on the I–IV–V–I chord path, all synthesized in the browser. No audio is uploaded and nothing runs on a server."
     }
   ],
   "endCta": {

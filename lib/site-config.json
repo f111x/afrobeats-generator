@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Free Afrobeats Generator — Make an Afrobeats Beat in Your Browser",
-      "description": "This free Afrobeats generator plays a beat in your browser: pick Tiwa Savage, Wizkid or Ayra Starr and hear the drum, bassline and chord groove.",
+      "description": "This free Afrobeats generator plays a beat in your browser: pick a preset — Tiwa Savage, Wizkid or Ayra Starr — and hear the drum, bassline and chord groove.",
       "index": true,
       "canonical": "/",
       "navLabel": "Afrobeats Generator",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:56a3ec05f9e014df1876a959b600d33080aa94ca2d86b671eb960ac7a141cce8",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-22"
+      "lastModified": "2026-12-27"
     },
     {
       "path": "/contact/",
